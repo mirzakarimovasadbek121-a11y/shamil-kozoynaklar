@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE VISION — Luxury Sunglasses &amp; Optical Eyewear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Complimentary Insured Express Shipping on Orders Over $250</span>
+      <span>Use Code <strong>LUXE20</strong> for Extra 20% Off</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="logo-mark">LV</span>
+        <span class="logo-text">LUXE <span>VISION</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#catalog" class="nav-link" data-nav="catalog">All Glasses</a>
+        <a href="#men" class="nav-link" data-gender="Men">Men</a>
+        <a href="#women" class="nav-link" data-gender="Women">Women</a>
+        <a href="#brands" class="nav-link" data-nav="home" data-scroll-id="brands">Brands</a>
+        <a href="#countries" class="nav-link" data-nav="home" data-scroll-id="countries">Countries</a>
+        <a href="#about" class="nav-link" data-nav="about">About Us</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" title="Search Eyewear" aria-label="Search Eyewear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="openWishlistBtn" title="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge-count gold" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="auth-btn" id="authActionBtn" title="Login or Register">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="authBtnLabel">Login / Register</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="quickSearchInput"
+          placeholder="Search by model name, brand (Gucci, Prada, Ray-Ban...), or country (Italy, Japan, Uzbekistan...)..."
+          autocomplete="off"
+        />
+        <button type="button" class="btn-ghost-sm" id="clearQuickSearchBtn">Clear</button>
+        <button type="button" class="close-drawer-btn" id="closeSearchBtn" aria-label="Close Search">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- HOME VIEW -->
+  <main id="view-home" class="page-view active">
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" id="heroCarousel" aria-label="Featured Eyewear Campaigns">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide active">
+          <img
+            src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1600&q=85"
+            alt="Premium Sunglasses Collection"
+          />
+          <div class="hero-overlay">
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Signature Edit</span>
+              <h1>Premium Sunglasses Collection</h1>
+              <p>Architectural silhouettes, polarized lenses, and 24K gold-tone hardware crafted for unmistakable presence.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-gold" data-hero-action="luxury">Shop Luxury Glasses</button>
+                <button type="button" class="btn-outline-light" data-nav="catalog">Explore All 192 Models</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1600&q=85"
+            alt="Summer Sale Up to 50%"
+          />
+          <div class="hero-overlay">
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Limited Seasonal Event</span>
+              <h1>Summer Sale Up to 50%</h1>
+              <p>Enjoy markdowns up to 50% on designer sunglasses, sports shields, and everyday optical frames.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-gold" data-hero-action="sale">Shop Sale Frames</button>
+                <button type="button" class="btn-outline-light" data-hero-action="sports">Sports Eyewear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1600&q=85"
+            alt="Luxury Italian Eyewear"
+          />
+          <div class="hero-overlay">
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Made in Italy</span>
+              <h1>Luxury Italian Eyewear</h1>
+              <p>Hand-finished Mazzucchelli acetate and precision optics from Milan and Lombardy ateliers.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-gold" data-hero-action="italy">Italian Collection</button>
+                <button type="button" class="btn-outline-light" data-hero-action="optical">Optical Glasses</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=1600&q=85"
+            alt="New Arrivals 2026"
+          />
+          <div class="hero-overlay">
+            <div class="container hero-content">
+              <span class="hero-eyebrow">2026 Release</span>
+              <h1>New Arrivals 2026</h1>
+              <p>Ultra-light titanium frames, acoustic smart glasses, and sculptural seasonal releases.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-gold" data-hero-action="newest">Discover 2026 Arrivals</button>
+                <button type="button" class="btn-outline-light" data-hero-action="smart">Smart Glasses</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="carousel-arrow prev" id="prevSlideBtn" aria-label="Previous Slide">&lsaquo;</button>
+      <button type="button" class="carousel-arrow next" id="nextSlideBtn" aria-label="Next Slide">&rsaquo;</button>
+
+      <div class="carousel-dots" id="carouselDots">
+        <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+        <button type="button" class="dot" data-slide="3" aria-label="Slide 4"></button>
+      </div>
+    </section>
+
+    <!-- 8 Categories Section -->
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Curated Departments</span>
+            <h2>Shop by Category</h2>
+          </div>
+          <button type="button" class="link-gold" id="viewAllFromCatBtn">View All Categories &rarr;</button>
+        </div>
+
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Eyewear Section -->
+    <section class="section-pad alt-surface" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Handpicked Selection</span>
+            <h2>Featured Eyewear</h2>
+          </div>
+          <div class="featured-tabs">
+            <button type="button" class="pill-btn active" data-featured-tab="popular">Most Popular</button>
+            <button type="button" class="pill-btn" data-featured-tab="newest">New 2026</button>
+            <button type="button" class="pill-btn" data-featured-tab="sale">Top Discounts</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="featuredProductsGrid"></div>
+
+        <div class="center-cta">
+          <button type="button" class="btn-gold" id="jumpToFullCatalogBtn">Browse Full 192-Item Catalog</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Showcase -->
+    <section class="section-pad" id="brands">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Iconic Houses</span>
+            <h2>Featured Eyewear Brands</h2>
+          </div>
+        </div>
+        <div class="chips-grid" id="brandsChipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Countries Showcase -->
+    <section class="section-pad alt-surface" id="countries">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Global Craftsmanship</span>
+            <h2>24 Countries of Origin</h2>
+          </div>
+        </div>
+        <div class="chips-grid" id="countriesChipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="section-pad" id="faq">
+      <div class="container narrow-container">
+        <div class="section-header centered">
+          <div>
+            <span class="section-tag">Client Support</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>Are all LUXE VISION sunglasses UV400 &amp; authenticity certified?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Every frame in our 192-product catalog includes 100% UVA/UVB (UV400) protection, serial verification, and a protective luxury case.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can I order prescription or blue-light lenses for Optical Glasses?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Our optical frames support single-vision, progressive, anti-reflective, and digital blue-light filter lenses prepared by certified opticians.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How do promo codes, cart storage, and returns work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Your cart, wishlist, and theme preference stay saved in your browser. Apply code <strong>LUXE20</strong> in the cart for an extra 20% off, and enjoy 30-day returns on unworn frames.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Do you ship internationally across all 24 featured countries?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. We offer tracked insured courier delivery worldwide with complimentary shipping on orders above $250.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALL GLASSES / CATALOG VIEW -->
+  <main id="view-catalog" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Complete Collection</span>
+        <h1 id="catalogHeading">All Eyewear Collection</h1>
+        <p>Filter across 192 sunglasses, optical glasses, sports shields, and smart frames from 24 countries.</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container catalog-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" aria-label="Product Filters">
+          <div class="filters-header">
+            <h3>Filters</h3>
+            <button type="button" class="btn-ghost-sm" id="resetFiltersBtn">Reset All</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterSearch">Search by Name or Keyword</label>
+            <input type="text" id="filterSearch" class="form-input" placeholder="e.g. Aurelia, Aviator, Gucci..." />
+          </div>
+
+          <div class="filter-group">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory" class="form-select">
+              <option value="ALL">All Categories (8)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterGender">Gender</label>
+            <select id="filterGender" class="form-select">
+              <option value="ALL">All Genders</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Unisex">Unisex</option>
+              <option value="Kids">Kids</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterBrand">Brand</label>
+            <select id="filterBrand" class="form-select">
+              <option value="ALL">All Brands (17)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterCountry">Country of Origin</label>
+            <select id="filterCountry" class="form-select">
+              <option value="ALL">All Countries (24)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <div class="range-label-row">
+              <label for="filterMaxPrice">Max Price (USD)</label>
+              <span id="maxPriceValue">$1,500</span>
+            </div>
+            <input type="range" id="filterMaxPrice" min="80" max="1500" step="10" value="1500" class="form-range" />
+          </div>
+
+          <div class="filter-group">
+            <label for="filterMinRating">Minimum Rating</label>
+            <select id="filterMinRating" class="form-select">
+              <option value="0">Any Rating</option>
+              <option value="4.8">4.8+ Stars</option>
+              <option value="4.5">4.5+ Stars</option>
+              <option value="4.2">4.2+ Stars</option>
+            </select>
+          </div>
+
+          <div class="filter-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterSaleOnly" />
+              <span>Discounted / Sale Only</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterInStockOnly" />
+              <span>In Stock Only</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Catalog Results Column -->
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <p class="results-count" id="catalogResultsCount">Showing 0 of 0 products</p>
+            <div class="sort-box">
+              <label for="sortSelect">Sort by:</label>
+              <select id="sortSelect" class="form-select compact">
+                <option value="popular">Most Popular</option>
+                <option value="newest">Newest (2026)</option>
+                <option value="price-asc">Price: Cheapest First</option>
+                <option value="price-desc">Price: Most Expensive</option>
+                <option value="rating-desc">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filters-bar" id="activeFiltersBar"></div>
+          <div class="products-grid" id="catalogProductsGrid"></div>
+          <div class="pagination-bar" id="paginationBar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAILS VIEW -->
+  <main id="view-details" class="page-view">
+    <section class="section-pad">
+      <div class="container">
+        <button type="button" class="btn-ghost-sm back-btn" id="backFromDetailsBtn">&larr; Back to Collection</button>
+        <div id="productDetailsContainer" class="product-details-card"></div>
+
+        <div class="related-section">
+          <h3>You May Also Like</h3>
+          <div class="products-grid" id="relatedProductsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHOPPING CART VIEW -->
+  <main id="view-cart" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Your Selection</span>
+        <h1>Shopping Cart</h1>
+        <p>Review your chosen frames, apply promo codes, and complete your order.</p>
+      </div>
+    </section>
+    <section class="section-pad">
+      <div class="container cart-layout" id="cartContainer"></div>
+    </section>
+  </main>
+
+  <!-- WISHLIST VIEW -->
+  <main id="view-wishlist" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Saved Favorites</span>
+        <h1>My Wishlist</h1>
+        <p>Keep track of your preferred sunglasses and optical frames across sessions.</p>
+      </div>
+    </section>
+    <section class="section-pad">
+      <div class="container" id="wishlistContainer"></div>
+    </section>
+  </main>
+
+  <!-- ACCOUNT / PROFILE VIEW -->
+  <main id="view-profile" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Member Atelier</span>
+        <h1>Client Profile &amp; Orders</h1>
+        <p>Manage your account details, saved preferences, and order history.</p>
+      </div>
+    </section>
+    <section class="section-pad">
+      <div class="container" id="profileContainer"></div>
+    </section>
+  </main>
+
+  <!-- ABOUT US VIEW -->
+  <main id="view-about" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Our Heritage</span>
+        <h1>About LUXE VISION</h1>
+        <p>Bridging European couture optics, Japanese titanium mastery, and modern digital clarity.</p>
+      </div>
+    </section>
+    <section class="section-pad">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>Precision Optics &amp; Timeless Silhouette</h2>
+          <p>
+            Founded with a dedication to visual excellence and sculptural design, <strong>LUXE VISION</strong> curates over 190 distinctive sunglasses, optical frames, smart eyewear, and performance lenses from 24 countries worldwide.
+          </p>
+          <p>
+            Whether you favor classic Milanese acetate, ultra-lightweight Danish and Japanese titanium, California sports polarization, or contemporary smart audio frames, every piece is inspected for optical clarity, balance, and lasting comfort.
+          </p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong>192+</strong>
+              <span>Unique Models</span>
+            </div>
+            <div class="stat-box">
+              <strong>24</strong>
+              <span>Countries</span>
+            </div>
+            <div class="stat-box">
+              <strong>17</strong>
+              <span>Featured Brands</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>UV400 Certified</span>
+            </div>
+          </div>
+          <button type="button" class="btn-gold" id="aboutExploreBtn">Explore Full Catalog</button>
+        </div>
+        <div class="about-media">
+          <img
+            src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=1000&q=80"
+            alt="LUXE VISION Eyewear Craftsmanship"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT VIEW -->
+  <main id="view-contact" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Get in Touch</span>
+        <h1>Contact LUXE VISION</h1>
+        <p>Speak with our eyewear stylists, optical technicians, or VIP client support team.</p>
+      </div>
+    </section>
+    <section class="section-pad">
+      <div class="container contact-grid">
+        <div class="contact-info-card">
+          <h3>Global &amp; Regional Concierge</h3>
+          <p>Our optical specialists are available Monday through Saturday to assist with sizing, lens prescriptions, and custom orders.</p>
+          <ul class="contact-details">
+            <li><strong>Flagship Boutique:</strong> Amir Temur Avenue 108, Tashkent &amp; Via Montenapoleone 18, Milan</li>
+            <li><strong>Email:</strong> concierge@luxevision-eyewear.com</li>
+            <li><strong>Phone:</strong> +998 (71) 200-48-90 / +39 02 8901 4420</li>
+            <li><strong>Hours:</strong> Mon – Sat, 09:00 – 21:00</li>
+          </ul>
+        </div>
+        <form class="contact-form-card" id="contactForm">
+          <h3>Send a Message</h3>
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" class="form-input" required placeholder="Alex Morgan" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" class="form-input" required placeholder="alex@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" class="form-input" required placeholder="Prescription Lens Inquiry" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="4" class="form-input" required placeholder="How can we assist you?"></textarea>
+          </div>
+          <button type="submit" class="btn-gold">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATION MODAL (LOGIN / REGISTER) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-modal-card">
+      <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="Close Modal">&times;</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active" novalidate>
+        <h3 id="authModalTitle">Welcome Back</h3>
+        <p class="auth-sub">Sign in to access your saved cart, wishlist, and order history.</p>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="client@luxevision.com" />
+          <small class="error-msg" id="loginEmailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" />
+            <button type="button" class="toggle-pass-btn" data-target="loginPassword">Show</button>
+          </div>
+          <small class="error-msg" id="loginPasswordError"></small>
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMeCheck" checked />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-gold full-width">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <h3>Join LUXE VISION</h3>
+        <p class="auth-sub">Create your member account for priority access and seamless checkout.</p>
+
+        <div class="form-group">
+          <label for="regFullName">Full Name</label>
+          <input type="text" id="regFullName" class="form-input" placeholder="Aziza Karimova" />
+          <small class="error-msg" id="regFullNameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="aziza@example.com" />
+          <small class="error-msg" id="regEmailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" class="form-input" placeholder="+998 90 123 45 67" />
+          <small class="error-msg" id="regPhoneError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" class="form-input" placeholder="At least 6 characters" />
+            <button type="button" class="toggle-pass-btn" data-target="regPassword">Show</button>
+          </div>
+          <small class="error-msg" id="regPasswordError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regConfirmPassword" class="form-input" placeholder="Repeat your password" />
+            <button type="button" class="toggle-pass-btn" data-target="regConfirmPassword">Show</button>
+          </div>
+          <small class="error-msg" id="regConfirmPasswordError"></small>
+        </div>
+
+        <button type="submit" class="btn-gold full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo" data-nav="home">
+          <span class="logo-mark">LV</span>
+          <span class="logo-text">LUXE <span>VISION</span></span>
+        </a>
+        <p>
+          International luxury sunglasses, optical frames, smart glasses, and high-performance optics across 24 countries.
+        </p>
+        <div class="social-links" aria-label="Social Media">
+          <a href="#contact" data-nav="contact" title="Instagram">IG</a>
+          <a href="#contact" data-nav="contact" title="Facebook">FB</a>
+          <a href="#contact" data-nav="contact" title="YouTube">YT</a>
+          <a href="#contact" data-nav="contact" title="X / Twitter">X</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#catalog" data-nav="catalog">All Glasses</a></li>
+          <li><a href="#about" data-nav="about">About Us</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+          <li><a href="#faq" data-scroll-faq="true">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul id="footerCategoriesList"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter &amp; Contact</h4>
+        <p class="footer-small">Receive early access to 2026 drops and private sales.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+          <button type="submit" class="btn-gold-sm">Join</button>
+        </form>
+        <p class="footer-contact-line">concierge@luxevision-eyewear.com</p>
+        <div class="payment-badges" aria-label="Accepted Payment Methods">
+          <span>VISA</span>
+          <span>MASTERCARD</span>
+          <span>AMEX</span>
+          <span>APPLE PAY</span>
+          <span>PAYPAL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 LUXE VISION Eyewear. All rights reserved.</p>
+        <p>Crafted with precision optics &amp; luxury standards.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
